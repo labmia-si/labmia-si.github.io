@@ -125,10 +125,10 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 // heure de Rabat -> instant
 const offset=t=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:TZ,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));return Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute,+p.second)-t};
 const casa=(date,heure)=>{const[y,m,d]=date.split("-").map(Number),[h,mi]=heure.split(":").map(Number);const g=Date.UTC(y,m-1,d,h,mi);return g-offset(g)};
-const longD=s=>{const[y,m,d]=s.split("-").map(Number);const x=new Date(y,m-1,d);return `${JOURS[x.getDay()]} ${d} ${MOIS[m-1]} ${y}`};
+const longD=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const[y,m,d]=s.split("-").map(Number);const x=new Date(y,m-1,d);return `${JOURS[x.getDay()]} ${d} ${MOIS[m-1]} ${y}`};
 const hm=t=>new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}).format(new Date(t));
 
-let skew=0; // écart entre l'horloge du serveur et celle du téléphone
+let skew=0,srv=null; // écart entre l'horloge du serveur et celle du téléphone
 const now=()=>Date.now()+skew;
 function cible(){
   const t=now();let best=null;
@@ -147,7 +147,7 @@ function showSem(c){
 }
 
 function render(){
-  cur=cible();showSem(cur);
+  cur=srv||cible();showSem(cur);
   if(!cur){mode="none";panel.innerHTML=`<span class="state"><i></i>Fermée</span><h3>Pas de séance à venir</h3><p class="sub">La fiche de présence s'ouvrira lors du prochain séminaire.</p><a class="btn go" href="./">Voir les séminaires</a>`;return}
   const signed=store.get("presence-"+cur.s.date);
   const t=now();
@@ -199,12 +199,12 @@ function done(nom,deja){
 }
 
 async function sync(){
-  try{const j=await fetch(SCRIPT_URL).then(r=>r.json());if(j&&j.maintenant)skew=j.maintenant-Date.now()}catch(e){}
+  try{const j=await fetch(SCRIPT_URL).then(r=>r.json());if(j&&j.maintenant)skew=j.maintenant-Date.now();srv=(j&&j.test&&j.ouvert)?{s:{date:j.date,heure:j.heure,titre:j.titre,intervenant:j.intervenant},debut:j.ouvre,ouvre:j.ouvre,ferme:j.ferme}:null;if(srv)mode=""}catch(e){}
   render();
 }
 
 render();sync();
-timer=setInterval(()=>{if(mode==="wait"){const t=now();if(t>=cur.ouvre)render();else tick()}else if(mode==="open"&&now()>=cur.ferme){mode="";render()}else if(mode==="done"&&cur&&now()>=cur.ferme){mode="";render()}},1000);
+timer=setInterval(()=>{if(mode==="wait"){const t=now();if(t>=cur.ouvre)render();else tick()}else if(mode==="open"&&now()>=cur.ferme){mode="";srv=null;render()}else if(mode==="done"&&cur&&now()>=cur.ferme){mode="";render()}},1000);
 }
 </script>
 </body>
