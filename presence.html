@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Présence – Séminaires LABMIA-SI</title>
+<meta name="claude:search" content="Page de présence en ligne d'un séminaire hebdomadaire de laboratoire universitaire. Elle affiche le séminaire du jour, un compte à rebours jusqu'à l'ouverture, puis un formulaire nom, email et statut pour signer sa présence. Design bleu marine à motif géométrique, comme une fiche d'émargement numérique.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#071c45">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--navy:#0b2a63;--deep:#071c45;--sky:#3c9be0;--bg:light-dark(#ffffff,#0a1222);--soft:light-dark(#eef3f9,#111d33);--ink:light-dark(#0f1a2e,#e6ecf5);--mute:light-dark(#53627a,#9fb0c8);--line:light-dark(#d7e0ec,#22314d);--card:light-dark(#ffffff,#0f1a2f);--ok:#0f766e;--err:#b42318}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,a:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--sky);outline-offset:2px}
+.zel{background-color:var(--deep);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%233c9be0' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M60 18l12 30 30 12-30 12-12 30-12-30-30-12 30-12z'/%3E%3Cpath d='M60 30l21 9 9 21-9 21-21 9-21-9-9-21 9-21z'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3Cpath d='M0 0l18 18M120 0l-18 18M0 120l18-18M120 120l-18-18M60 0v18M60 120v-18M0 60h18M120 60h-18'/%3E%3C/g%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="zel">
+
+<style>
+header{color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.logos{display:flex;align-items:center;gap:16px;text-decoration:none}
+.logos img{height:38px;width:auto}.logos .sep{width:1px;height:32px;background:rgba(255,255,255,.35)}
+.back{margin-left:auto;color:#d8e6fb;text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px}
+.back:hover{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:560px){.logos img{height:30px}.logos .um{display:none}.logos .sep{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logos" href="./" aria-label="Accueil des séminaires">
+      <img class="um" src="assets/logos-um5-fsr-blanc.png" alt="Université Mohammed V de Rabat – Faculté des Sciences">
+      <span class="sep"></span>
+      <img src="assets/logo-labmia-blanc.png" alt="LABMIA-SI">
+    </a>
+    <a class="back" href="./">← Tous les séminaires</a>
+  </div>
+</header>
+
+<style>
+main{flex:1;padding-block:clamp(28px,5vw,64px)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:start}
+.intro{color:#fff}
+.kicker{color:#9fcaf3;font-weight:500;margin:0 0 12px}
+.intro h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.intro p{color:#c9d8ef;max-width:52ch;margin:16px 0 0}
+.sem{margin-top:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px 22px}
+.sem .tag{display:inline-block;background:var(--sky);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.sem h2{font-size:clamp(20px,2.2vw,26px);font-weight:600;margin:10px 0 8px}
+.sem .who{font-weight:600}.sem .meta{color:#b9cbe6;font-size:15px;margin-top:6px}
+.rules{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;color:#c9d8ef;font-size:15px}
+.rules li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.rules svg{width:20px;height:20px;stroke:#9fcaf3;margin-top:2px}
+.panel{background:var(--card);border-radius:20px;padding:clamp(22px,3.5vw,36px);box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.state{font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.state i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.state.open{background:#dcf3ee;color:var(--ok)}
+.panel h3{font-size:clamp(24px,2.6vw,30px);margin:14px 0 6px}
+.panel .sub{color:var(--mute);margin:0 0 22px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 18px}
+.count div{background:var(--soft);border-radius:14px;padding:14px 6px;text-align:center}
+.count b{display:block;font:700 clamp(28px,4vw,40px)/1 Outfit,Inter,sans-serif;color:var(--navy)}
+:root[data-theme=dark] .count b{color:#9fcaf3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .count b{color:#9fcaf3}}
+.count span{font-size:13px;color:var(--mute)}
+.when{font-size:15px;color:var(--mute)}.when strong{color:var(--ink)}
+form{display:grid;gap:16px}
+.f label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.f input{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px}
+.f input:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px rgba(60,155,224,.25)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500;font-size:15px;background:var(--bg)}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.go{background:var(--navy);color:#fff;width:100%;margin-top:4px}
+.go:hover{background:#123a85}.go:disabled{opacity:.6;cursor:wait}
+.msg{border-radius:12px;padding:12px 14px;font-size:15px}
+.msg.err{background:#fdecea;color:var(--err)}
+.done{text-align:center;padding:10px 0}
+.done svg{width:72px;height:72px;margin:6px auto 10px;stroke:var(--ok)}
+.done p{color:var(--mute);margin:6px 0 0}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}.rules{display:none}}
+</style>
+<main>
+  <div class="wrap">
+    <section class="intro">
+      <p class="kicker">Fiche de présence en ligne</p>
+      <h1>Signer sa présence au séminaire</h1>
+      <p>La fiche s'ouvre 15 minutes après le début de la séance et reste ouverte jusqu'à la fin. Elle se signe une seule fois par personne et par séance.</p>
+      <div class="sem" id="sem"></div>
+      <ul class="rules">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Ouverture à début + 15 min, fermeture à début + 60 min (heure de Rabat).</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="m9 14 2 2 4-4"/></svg><span>Les présences comptent pour l'attestation de participation délivrée en fin de cycle.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Utilisez toujours la même adresse email pour que vos présences soient bien comptées.</span></li>
+      </ul>
+    </section>
+    <section class="panel" id="panel" aria-live="polite"><p class="sub">Chargement…</p></section>
+  </div>
+</main>
+
+<script src="seminaires.js?v=20261213b"></script>
+<script>
+{
+// Adresse de l'application Google Apps Script (enregistrement des présences)
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyV6VogWpf3q-Y7fYtiQQj9sK0nDOaUOpM7oaW0aLRBMChCiM1MoSRMw4eIU-ntCys/exec";
+const TZ = "Africa/Casablanca", OUVRE = 15, FERME = 60;
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// heure de Rabat -> instant
+const offset=t=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:TZ,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));return Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute,+p.second)-t};
+const casa=(date,heure)=>{const[y,m,d]=date.split("-").map(Number),[h,mi]=heure.split(":").map(Number);const g=Date.UTC(y,m-1,d,h,mi);return g-offset(g)};
+const longD=s=>{const[y,m,d]=s.split("-").map(Number);const x=new Date(y,m-1,d);return `${JOURS[x.getDay()]} ${d} ${MOIS[m-1]} ${y}`};
+const hm=t=>new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}).format(new Date(t));
+
+let skew=0; // écart entre l'horloge du serveur et celle du téléphone
+const now=()=>Date.now()+skew;
+function cible(){
+  const t=now();let best=null;
+  for(const s of SEMINAIRES){const d=casa(s.date,s.heure);const o=d+OUVRE*6e4,f=d+FERME*6e4;
+    if(f>t&&(!best||d<best.debut))best={s,debut:d,ouvre:o,ferme:f}}
+  return best;
+}
+
+const panel=document.getElementById("panel"),semBox=document.getElementById("sem");
+let cur=null,mode="",timer=null;
+
+function showSem(c){
+  if(!c){semBox.innerHTML=`<span class="tag">Aucune séance programmée</span><h2>Le prochain séminaire sera annoncé bientôt.</h2>`;return}
+  const s=c.s;
+  semBox.innerHTML=`<span class="tag">${now()<c.debut?"Prochaine séance":"Séance en cours"}</span><h2>${esc(s.titre)}</h2><div class="who">${esc(s.intervenant)}</div><div class="meta">${esc(longD(s.date))} · ${esc(s.heure)} · Salle des séminaires</div>`;
+}
+
+function render(){
+  cur=cible();showSem(cur);
+  if(!cur){mode="none";panel.innerHTML=`<span class="state"><i></i>Fermée</span><h3>Pas de séance à venir</h3><p class="sub">La fiche de présence s'ouvrira lors du prochain séminaire.</p><a class="btn go" href="./">Voir les séminaires</a>`;return}
+  const signed=store.get("presence-"+cur.s.date);
+  const t=now();
+  if(signed){mode="done";return done(signed.nom,true)}
+  if(t<cur.ouvre){if(mode!=="wait"){mode="wait";panel.innerHTML=`<span class="state"><i></i>Pas encore ouverte</span><h3>Ouverture dans</h3><div class="count" id="cd"></div><p class="when">La fiche s'ouvrira le <strong>${esc(longD(cur.s.date))} à ${esc(hm(cur.ouvre))}</strong> et fermera à ${esc(hm(cur.ferme))}.</p><p class="note">Gardez cette page ouverte : le formulaire apparaîtra automatiquement.</p>`}tick();return}
+  if(mode!=="open")openForm();
+}
+
+function tick(){
+  const el=document.getElementById("cd");if(!el)return;
+  let r=Math.max(0,Math.floor((cur.ouvre-now())/1000));
+  const j=Math.floor(r/86400);r%=86400;const h=Math.floor(r/3600);r%=3600;const m=Math.floor(r/60),s=r%60;
+  el.innerHTML=[[j,"jours"],[h,"heures"],[m,"minutes"],[s,"secondes"]].map(([n,l])=>`<div><b>${String(n).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+}
+
+function openForm(){
+  mode="open";const me=store.get("presence-moi")||{};
+  const st=["Doctorant(e)","Enseignant-chercheur","Étudiant(e) en master","Autre"];
+  panel.innerHTML=`<span class="state open"><i></i>Ouverte jusqu'à ${esc(hm(cur.ferme))}</span><h3>Je suis présent(e)</h3><p class="sub">${esc(longD(cur.s.date))} · séance de ${esc(cur.s.heure)}</p>
+  <form id="fm" novalidate>
+    <div class="f"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" required value="${esc(me.nom||"")}"></div>
+    <div class="f"><label for="email">Adresse email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required value="${esc(me.email||"")}"></div>
+    <fieldset><legend>Statut</legend><div class="opts">${st.map((x,i)=>`<label><input type="radio" name="statut" id="st${i}" value="${esc(x)}" ${me.statut===x?"checked":""}>${esc(x)}</label>`).join("")}</div></fieldset>
+    <div id="err"></div>
+    <button class="btn go" id="go" type="submit">Signer ma présence</button>
+  </form>`;
+  document.getElementById("fm").addEventListener("submit",envoyer);
+}
+
+async function envoyer(e){
+  e.preventDefault();
+  const f=e.target,err=document.getElementById("err"),go=document.getElementById("go");
+  const data={nom:f.nom.value.trim(),email:f.email.value.trim(),statut:(f.querySelector("input[name=statut]:checked")||{}).value||""};
+  const bad=data.nom.length<3?"Merci d'indiquer votre nom et prénom.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)?"Adresse email invalide.":!data.statut?"Merci de choisir votre statut.":"";
+  if(bad){err.innerHTML=`<p class="msg err">${esc(bad)}</p>`;return}
+  err.innerHTML="";go.disabled=true;go.textContent="Envoi…";
+  store.set("presence-moi",data);
+  try{
+    const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+    const j=await r.json();
+    if(j.ok){store.set("presence-"+cur.s.date,{nom:j.nom||data.nom});mode="done";done(j.nom||data.nom,!!j.deja)}
+    else{err.innerHTML=`<p class="msg err">${esc(j.erreur||"Enregistrement impossible.")}</p>`;go.disabled=false;go.textContent="Signer ma présence";if(j.ferme)sync()}
+  }catch(x){err.innerHTML=`<p class="msg err">Connexion impossible. Vérifiez votre réseau et réessayez.</p>`;go.disabled=false;go.textContent="Signer ma présence"}
+}
+
+function done(nom,deja){
+  panel.innerHTML=`<div class="done"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6"/></svg>
+  <h3>${deja?"Présence déjà enregistrée":"Présence enregistrée"}</h3><p>Merci ${esc(nom)}. Votre présence au séminaire du ${esc(longD(cur.s.date))} est bien prise en compte.</p></div>`;
+}
+
+async function sync(){
+  try{const j=await fetch(SCRIPT_URL).then(r=>r.json());if(j&&j.maintenant)skew=j.maintenant-Date.now()}catch(e){}
+  render();
+}
+
+render();sync();
+timer=setInterval(()=>{if(mode==="wait"){const t=now();if(t>=cur.ouvre)render();else tick()}else if(mode==="open"&&now()>=cur.ferme){mode="";render()}else if(mode==="done"&&cur&&now()>=cur.ferme){mode="";render()}},1000);
+}
+</script>
+</body>
+</html>

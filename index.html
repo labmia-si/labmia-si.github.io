@@ -63,6 +63,7 @@ nav.open{display:flex}nav a{padding:14px 8px;font-size:17px;border-bottom:1px so
       <a href="#prochain">Prochain séminaire</a>
       <a href="#archives">Archives</a>
       <a href="#proposer">Proposer un exposé</a>
+      <a href="presence.html">Présence</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -276,7 +277,8 @@ document.getElementById("nextCard").innerHTML=`
 <h2>${esc(next.titre)}</h2><div class="who">${esc(next.intervenant)}</div><div class="aff">${esc(next.affiliation)}</div>${meta(next)}</div>
 <div class="acts"><button class="btn b1" type="button" data-open="${esc(next.date)}">Lire le résumé</button>
 <a class="btn b2" href="affiches/${esc(next.date)}.pdf" target="_blank" rel="noopener">Affiche (PDF)</a>
-<a class="btn b2" href="${ics(next)}" download="seminaire-${esc(next.date)}.ics">Ajouter à mon agenda</a></div>`;
+<a class="btn b2" href="${ics(next)}" download="seminaire-${esc(next.date)}.ics">Ajouter à mon agenda</a>
+<a class="btn b2" href="presence.html">Signer ma présence</a></div>`;
 const days=Math.round((d-t)/864e5);
 const when=days===0?"Aujourd'hui":days===1?"Demain":`Dans ${days} jours`;
 if(isNext){const c=document.getElementById("count");c.innerHTML=`${esc(when)}<small>${esc(next.heure)} · ${esc(JOURS[d.getDay()])}</small>`;c.hidden=false}}
