@@ -99,10 +99,10 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
     <section class="intro">
       <p class="kicker">Fiche de présence en ligne</p>
       <h1>Signer sa présence au séminaire</h1>
-      <p>La fiche s'ouvre 15 minutes après le début de la séance et reste ouverte jusqu'à la fin. Elle se signe une seule fois par personne et par séance.</p>
+      <p>La fiche s'ouvre 15 minutes après le début de la séance et reste ouverte jusqu'à 2 heures après le début. Elle se signe une seule fois par personne et par séance.</p>
       <div class="sem" id="sem"></div>
       <ul class="rules">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Ouverture à début + 15 min, fermeture à début + 60 min (heure de Rabat).</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Ouverture 15 min après le début, fermeture 2 h après le début (heure de Rabat).</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="m9 14 2 2 4-4"/></svg><span>Les présences comptent pour l'attestation de participation délivrée en fin de cycle.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Utilisez toujours la même adresse email pour que vos présences soient bien comptées.</span></li>
       </ul>
@@ -116,7 +116,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 {
 // Adresse de l'application Google Apps Script (enregistrement des présences)
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyV6VogWpf3q-Y7fYtiQQj9sK0nDOaUOpM7oaW0aLRBMChCiM1MoSRMw4eIU-ntCys/exec";
-const TZ = "Africa/Casablanca", OUVRE = 15, FERME = 60;
+const TZ = "Africa/Casablanca", OUVRE = 15, FERME = 120;
 const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
