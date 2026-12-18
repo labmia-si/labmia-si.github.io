@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérifier une attestation – LABMIA-SI</title>
+<meta name="claude:search" content="Page de vérification d'attestations d'un laboratoire universitaire. On saisit le numéro d'une attestation ou on dépose le PDF reçu, et la page confirme s'il est authentique et non modifié. Design bleu marine à motif géométrique, comme un service de vérification de diplômes.">
+<meta name="description" content="Vérifier l'authenticité d'une attestation de participation ou d'animation délivrée par le laboratoire LABMIA-SI.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#071c45">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--navy:#0b2a63;--deep:#071c45;--sky:#3c9be0;--bg:light-dark(#ffffff,#0a1222);--soft:light-dark(#eef3f9,#111d33);--ink:light-dark(#0f1a2e,#e6ecf5);--mute:light-dark(#53627a,#9fb0c8);--line:light-dark(#d7e0ec,#22314d);--card:light-dark(#ffffff,#0f1a2f);--ok:#0f766e;--err:#b42318}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,a:focus-visible,input:focus-visible,.drop:focus-within{outline:3px solid var(--sky);outline-offset:2px}
+.zel{background-color:var(--deep);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%233c9be0' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M60 18l12 30 30 12-30 12-12 30-12-30-30-12 30-12z'/%3E%3Cpath d='M60 30l21 9 9 21-9 21-21 9-21-9-9-21 9-21z'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3Cpath d='M0 0l18 18M120 0l-18 18M0 120l18-18M120 120l-18-18M60 0v18M60 120v-18M0 60h18M120 60h-18'/%3E%3C/g%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="zel">
+
+<style>
+header{color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.logos{display:flex;align-items:center;gap:16px;text-decoration:none}
+.logos img{height:38px;width:auto}.logos .sep{width:1px;height:32px;background:rgba(255,255,255,.35)}
+.back{margin-left:auto;color:#d8e6fb;text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px}
+.back:hover{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:560px){.logos img{height:30px}.logos .um{display:none}.logos .sep{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logos" href="./" aria-label="Accueil des séminaires">
+      <img class="um" src="assets/logos-um5-fsr-blanc.png" alt="Université Mohammed V de Rabat – Faculté des Sciences">
+      <span class="sep"></span>
+      <img src="assets/logo-labmia-blanc.png" alt="LABMIA-SI">
+    </a>
+    <a class="back" href="./">← Tous les séminaires</a>
+  </div>
+</header>
+
+<style>
+main{flex:1;padding-block:clamp(28px,5vw,64px)}
+main .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.intro{color:#fff}
+.kicker{color:#9fcaf3;font-weight:500;margin:0 0 12px}
+.intro h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.intro p{color:#c9d8ef;max-width:52ch;margin:16px 0 0}
+.how{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.how li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;color:#c9d8ef;font-size:15px}
+.how svg{width:22px;height:22px;stroke:#9fcaf3;margin-top:2px}
+.panel{background:var(--card);border-radius:20px;padding:clamp(22px,3.5vw,36px);box-shadow:0 30px 60px -24px rgba(0,0,0,.6);display:grid;gap:18px}
+.panel h2{font-size:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row input{flex:1 1 220px;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px Inter,sans-serif;letter-spacing:.5px;padding:0 14px;text-transform:uppercase}
+.row input::placeholder{text-transform:none;font-weight:400;letter-spacing:0}
+.go{background:var(--navy);color:#fff}.go:hover{background:#123a85}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mute);cursor:pointer;display:block;transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--sky);background:var(--soft)}
+.drop b{color:var(--ink)}
+.drop input{position:absolute;opacity:0;pointer-events:none;width:1px}
+.drop svg{display:block;width:34px;height:34px;stroke:var(--sky);margin:0 auto 6px}
+.res{border-radius:16px;padding:20px;display:grid;gap:10px}
+.res.ok{background:light-dark(#e3f5f1,#0c2a27);border:1px solid #9bd8cb}
+.res.bad{background:light-dark(#fdecea,#2c1414);border:1px solid #f1b2ab}
+.res.warn{background:light-dark(#fff6e0,#2a220f);border:1px solid #f0d290}
+.res h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.res h3 svg{width:28px;height:28px;flex:none}
+.ok h3{color:var(--ok)}.ok h3 svg{stroke:var(--ok)}
+.bad h3{color:var(--err)}.bad h3 svg{stroke:var(--err)}
+.warn h3{color:#9a6700}.warn h3 svg{stroke:#9a6700}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:4px 0 0}
+dt{color:var(--mute);font-size:14px}dd{margin:0;font-weight:500}
+.hash{font:12px ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+</style>
+<main>
+  <div class="wrap">
+    <section class="intro">
+      <p class="kicker">Service de vérification</p>
+      <h1>Vérifier une attestation</h1>
+      <p>Les attestations de participation et d'animation délivrées par le laboratoire LABMIA-SI portent un numéro unique et une empreinte numérique enregistrée au moment de leur émission.</p>
+      <ul class="how">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span>Scannez le QR code de l'attestation, ou saisissez son numéro (ex. LABMIA-26-XXXXX-XXXXX).</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="m9 14 2 2 4-4"/></svg><span>Déposez le fichier PDF reçu : la page vérifie qu'il n'a pas été modifié, même d'un seul caractère.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>La vérification se fait dans votre navigateur : le fichier n'est envoyé nulle part.</span></li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>Numéro d'attestation</h2>
+      <form class="row" id="fm">
+        <input id="num" name="num" autocomplete="off" spellcheck="false" placeholder="LABMIA-26-XXXXX-XXXXX" aria-label="Numéro d'attestation">
+        <button class="btn go" type="submit">Vérifier</button>
+      </form>
+      <div class="or">ou</div>
+      <label class="drop" id="drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>
+        <b>Déposer le PDF de l'attestation</b><br>ou cliquer pour le choisir
+        <input type="file" id="file" accept="application/pdf,.pdf">
+      </label>
+      <div id="out" aria-live="polite"></div>
+      <p class="note">Une attestation authentique affiche ici le nom du bénéficiaire, le séminaire et la date d'émission. En cas de doute, contactez le responsable du séminaire : a.hamou@um5r.ac.ma.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dl=s=>{const[y,m,d]=String(s).split("-").map(Number);return d?`${d} ${MOIS[m-1]} ${y}`:s};
+const enc=new TextEncoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const sha=async d=>hex(await crypto.subtle.digest("SHA-256",typeof d==="string"?enc.encode(d):d));
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let REG=null;
+async function reg(){if(!REG)REG=await fetch("registre.json?t="+Date.now()).then(r=>r.json());return REG}
+async function ouvre(entry,secret){
+  const k=await crypto.subtle.importKey("raw",unb(await shaB64(secret)),"AES-GCM",false,["decrypt"]);
+  const p=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(entry.iv)},k,unb(entry.c));
+  return JSON.parse(new TextDecoder().decode(p));
+}
+async function shaB64(secret){const b=await crypto.subtle.digest("SHA-256",enc.encode("labmia-si:"+secret));return btoa(String.fromCharCode(...new Uint8Array(b)))}
+const out=document.getElementById("out");
+const I={ok:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6"/></svg>',bad:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>',warn:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.01"/></svg>'};
+function fiche(r){return `<dl><dt>Bénéficiaire</dt><dd>${esc(r.nom)}</dd><dt>Type</dt><dd>${r.type==="animation"?"Attestation d'animation de séminaire":"Attestation de participation"}${r.statut?` · ${esc(r.statut)}`:""}</dd><dt>Séminaire</dt><dd>${esc(r.titre)}</dd><dt>Intervenant</dt><dd>${esc(r.intervenant)}</dd><dt>Date de la séance</dt><dd>${esc(dl(r.date))}, ${esc(r.heure)}</dd><dt>Émise le</dt><dd>${esc(dl(r.emise))}</dd><dt>Numéro</dt><dd>${esc(r.id)}</dd></dl>`}
+function show(kind,title,body){out.innerHTML=`<div class="res ${kind}"><h3>${I[kind]}${esc(title)}</h3>${body||""}</div>`}
+let cur=null;
+async function parNumero(id){
+  id=id.trim().toUpperCase().replace(/\s+/g,"");if(!id)return;
+  show("warn","Vérification…");
+  try{const R=await reg();const k=await sha(id);const e=R.id[k];
+    if(!e){cur=null;return show("bad","Numéro inconnu","<p>Aucune attestation ne correspond à ce numéro. Vérifiez la saisie (les lettres O et I ne sont jamais utilisées).</p>")}
+    const r=await ouvre(e,id);cur=r;
+    if((R.revoques||[]).includes(k))return show("bad","Attestation révoquée",fiche(r)+"<p>Cette attestation a été annulée par le laboratoire.</p>");
+    show("ok","Attestation authentique",fiche(r)+`<p class="note">Pour vérifier que votre fichier n'a pas été modifié, déposez aussi le PDF ci-dessus.</p>`);
+  }catch(x){show("bad","Vérification impossible","<p>Le registre n'a pas pu être chargé. Réessayez dans un instant.</p>")}
+}
+async function parFichier(f){
+  if(!f)return;show("warn","Analyse du fichier…");
+  try{const R=await reg();const d=await sha(await f.arrayBuffer());const e=R.pdf[await sha(d)];
+    if(!e)return show("bad","Document non reconnu",`<p>Ce fichier ne correspond à aucune attestation émise par le laboratoire, ou il a été modifié après son émission.</p><p class="hash">Empreinte SHA-256 : ${d}</p>`);
+    const r=await ouvre(e,d);
+    if((R.revoques||[]).includes(await sha(r.id)))return show("bad","Attestation révoquée",fiche(r));
+    show("ok","Document authentique et intact",fiche(r)+`<p class="hash">Empreinte SHA-256 vérifiée : ${d}</p>`);
+  }catch(x){show("bad","Vérification impossible","<p>Le fichier n'a pas pu être lu.</p>")}
+}
+document.getElementById("fm").addEventListener("submit",e=>{e.preventDefault();parNumero(document.getElementById("num").value)});
+const drop=document.getElementById("drop"),file=document.getElementById("file");
+file.addEventListener("change",()=>parFichier(file.files[0]));
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>parFichier(e.dataTransfer.files[0]));
+const q=new URLSearchParams(location.search).get("id");
+if(q){document.getElementById("num").value=q;parNumero(q)}
+}
+</script>
+</body>
+</html>
